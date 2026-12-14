@@ -41,8 +41,8 @@ loaded from a CDN through an import map.
 
 ## Stops
 
-Temple (sleep onset and offset) · The Faint Signal · GlucoTrace · Mobile EEG · Wrist PPG · Chat-to-Pay ·
-GNN-DDI · Forecasting · IEEE paper · Open source · Cairn for Code · Contact
+Temple (sleep onset and offset) · Cairn for Code · The Faint Signal · GlucoTrace · Mobile EEG · Wrist PPG ·
+Chat-to-Pay · GNN-DDI · Forecasting · IEEE paper · Open source · Contact
 
 Case studies live in [`work/`](work/):
 

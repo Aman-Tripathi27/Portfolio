@@ -321,7 +321,7 @@ function buildWorld(data) {
     landmarks[1].apply = ({ value }) => { awakeTarget = value === 'up' ? 1 : 0; if (value === 'brief') wiggleAt = t; };
   }
 
-  // 02 The Faint Signal: a dark screen with a live brain trace, like the site; clicking it blinks
+  // 03 The Faint Signal: a dark screen with a live brain trace, like the site; clicking it blinks
   {
     const g = new THREE.Group();
     g.add(pedestal(13, 5, '#e3e7ff'));
@@ -367,11 +367,11 @@ function buildWorld(data) {
       // redraw about 24 times a second, and only when the camera is close enough to see it
       if (t - drawnAt > 1 / 24 && camera.position.distanceTo(g.position) < 140) draw(t);
     });
-    place(2, g, 11.4, -1);
-    landmarks[2].poke = () => { blinkAt = t; };
+    place(3, g, 11.4, -1);
+    landmarks[3].poke = () => { blinkAt = t; };
   }
 
-  // 03 GlucoTrace: a real glucose day as a sculpture, plus a pip package
+  // 04 GlucoTrace: a real glucose day as a sculpture, plus a pip package
   {
     const g = new THREE.Group();
     g.add(pedestal(15, 4.5));
@@ -406,9 +406,9 @@ function buildWorld(data) {
     }) }));
     lbl.position.set(0, -0.3, 1.31); box.add(lbl);
     animators.push((t) => { box.position.y = 2 + Math.abs(Math.sin(t * 2)) * 0.25; });
-    place(3, g, 9.5, -1);
+    place(4, g, 9.5, -1);
     // follows the card's demo: highlight the chosen match, or show the day with 30% removed
-    landmarks[3].apply = ({ value, flags }) => {
+    landmarks[4].apply = ({ value, flags }) => {
       matches.forEach((m, k) => {
         const on = !flags.drop && k === value - 1;
         m.material.color.set(on ? '#5a3a10' : '#f5c26b');
@@ -418,7 +418,7 @@ function buildWorld(data) {
     };
   }
 
-  // 04 Mobile EEG: a head with 32 sensors coloured by real artifact rates per treadmill speed
+  // 05 Mobile EEG: a head with 32 sensors coloured by real artifact rates per treadmill speed
   {
     const g = new THREE.Group();
     const base = mesh(new THREE.CylinderGeometry(5.4, 5.8, 0.8, 32), '#efe9ff'); base.position.y = 0.4; g.add(base);
@@ -450,11 +450,11 @@ function buildWorld(data) {
       });
       head.position.y = 2.4 + Math.sin(t * Math.PI * 2 * (1 + k * 0.5)) * 0.04 * k;
     });
-    place(4, g, 9.5, 1);
-    landmarks[4].apply = ({ value }) => { fromK = k; k = +value; changedAt = t; };
+    place(5, g, 9.5, 1);
+    landmarks[5].apply = ({ value }) => { fromK = k; k = +value; changedAt = t; };
   }
 
-  // 05 Wrist PPG: a giant watch showing the real cleaned pulse
+  // 06 Wrist PPG: a giant watch showing the real cleaned pulse
   {
     const g = new THREE.Group();
     g.add(pedestal(8, 5, '#ffe7e2'));
@@ -507,11 +507,11 @@ function buildWorld(data) {
     screen.position.set(0, 7, 0.57); g.add(screen);
     let acc = 0, off = 0;
     animators.push((t, dt) => { acc += dt; if (acc > 1 / 24) { off = (off + Math.round(fs * acc)) % clean.length; acc = 0; drawScreen(off); } });
-    place(5, g, 13.6, -1);
-    landmarks[5].apply = ({ value }) => { stage = STAGES[value]; drawScreen(off); };
+    place(6, g, 13.6, -1);
+    landmarks[6].apply = ({ value }) => { stage = STAGES[value]; drawScreen(off); };
   }
 
-  // 06 Chat-to-Pay: a phone with a Hinglish order and a spinning rupee coin
+  // 07 Chat-to-Pay: a phone with a Hinglish order and a spinning rupee coin
   {
     const g = new THREE.Group();
     g.add(pedestal(11, 5, '#e2f6ea'));
@@ -566,11 +566,11 @@ function buildWorld(data) {
     coin.castShadow = true; coin.rotation.x = Math.PI / 2; coin.position.set(4.6, 9.2, 0.8);
     const coinPivot = new THREE.Group(); coinPivot.position.copy(coin.position); coin.position.set(0, 0, 0); coinPivot.add(coin); g.add(coinPivot);
     animators.push((t) => { coinPivot.rotation.y = t * 1.6; coinPivot.position.y = 9.2 + Math.sin(t * 1.4) * 0.4; });
-    place(6, g, 11.5, 1);
-    landmarks[6].apply = ({ value }) => { screen.material.map = screens[value]; screen.material.needsUpdate = true; };
+    place(7, g, 11.5, 1);
+    landmarks[7].apply = ({ value }) => { screen.material.map = screens[value]; screen.material.needsUpdate = true; };
   }
 
-  // 07 GNN-DDI: two drugs, shown at the step the card's demo is on:
+  // 08 GNN-DDI: two drugs, shown at the step the card's demo is on:
   // molecule (atoms by element) → graph (nodes and edges) → embedding (each drug becomes one point) → predicted link
   {
     const g = new THREE.Group();
@@ -627,11 +627,11 @@ function buildWorld(data) {
       spark.visible = linkOn > 0.5;
       spark.position.copy(link.getPoint((t * 0.45) % 1));
     });
-    place(7, g, 11.6, -1);
-    landmarks[7].apply = ({ value }) => { step = value; };
+    place(8, g, 11.6, -1);
+    landmarks[8].apply = ({ value }) => { step = value; };
   }
 
-  // 08 Forecasting: one signal split into four modes
+  // 09 Forecasting: one signal split into four modes
   {
     const g = new THREE.Group();
     g.add(pedestal(14, 4, '#e3efff'));
@@ -652,12 +652,12 @@ function buildWorld(data) {
         m.position.y = Math.sin(t * 1.2 + k) * 0.12 + lift;
       });
     });
-    place(8, g, 11.8, 1);
+    place(9, g, 11.8, 1);
     // follows the card's demo: the modes either sit apart or lift up into the signal they add up to
-    landmarks[8].apply = ({ value }) => { mergeTarget = value === 'signal' ? 1 : 0; };
+    landmarks[9].apply = ({ value }) => { mergeTarget = value === 'signal' ? 1 : 0; };
   }
 
-  // 09 IEEE paper: the paper on an easel, with an award rosette and a stack of books
+  // 10 IEEE paper: the paper on an easel, with an award rosette and a stack of books
   {
     const g = new THREE.Group();
     g.add(pedestal(12, 5, '#fbeceb'));
@@ -697,11 +697,11 @@ function buildWorld(data) {
       rosette.position.y = 6.4 + Math.sin(t * 1.6) * 0.2;
       paper.rotation.y = turn;
     });
-    place(9, g, 11.4, -1);
-    landmarks[9].poke = () => { flipAt = t; };
+    place(10, g, 11.4, -1);
+    landmarks[10].poke = () => { flipAt = t; };
   }
 
-  // 10 Open source: a branch that merges back into main, and the pull requests
+  // 11 Open source: a branch that merges back into main, and the pull requests
   {
     const g = new THREE.Group();
     g.add(pedestal(13, 5, '#f1ebff'));
@@ -734,11 +734,11 @@ function buildWorld(data) {
       branchCommits.forEach((c, k) => c.scale.setScalar(1 + Math.max(0, Math.sin(t * 2 - k)) * 0.25));
       prs.forEach((c, k) => { c.position.y = 2.2 + k * 2 + Math.sin(t * 1.4 + k) * 0.12 + Math.abs(Math.sin((t - hopAt) * 8 - k)) * hp * 0.9; });
     });
-    place(10, g, 11.2, 1);
-    landmarks[10].poke = () => { hopAt = t; };
+    place(11, g, 11.2, 1);
+    landmarks[11].poke = () => { hopAt = t; };
   }
 
-  // 11 Cairn: a stack of stones with a glass card
+  // 02 Cairn for Code: a stack of stones with a glass card
   {
     const g = new THREE.Group();
     g.add(pedestal(8, 6, '#efe8dc'));
@@ -766,8 +766,8 @@ function buildWorld(data) {
       card.rotation.y = Math.sin(t * 0.7) * 0.12 + tilt;
       card.position.y = 5.7 + Math.sin(t * 1.3) * 0.12;
     });
-    place(11, g, 8.6, -1);
-    landmarks[11].poke = () => { tilt = 0.5; window.open('https://cairnforcode.site/', '_blank', 'noopener'); };
+    place(2, g, 8.6, -1);
+    landmarks[2].poke = () => { tilt = 0.5; window.open('https://cairnforcode.site/', '_blank', 'noopener'); };
   }
 
   // 12 Contact: a mailbox with its flag up
