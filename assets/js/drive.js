@@ -738,7 +738,38 @@ function buildWorld(data) {
     landmarks[10].poke = () => { hopAt = t; };
   }
 
-  // 11 Contact: a mailbox with its flag up
+  // 11 Cairn: a stack of stones with a glass card
+  {
+    const g = new THREE.Group();
+    g.add(pedestal(8, 6, '#efe8dc'));
+    [[0, 1.15, 3.4, 1.15, 2.5, '#8d7b68'], [0.2, 2.2, 2.6, 0.95, 2, '#6f6256'], [-0.12, 3.05, 1.95, 0.85, 1.55, '#a89078'], [0.06, 3.8, 1.35, 0.7, 1.05, '#5c5148']].forEach(([x, y, w, h, d, c], k) => {
+      const s = mesh(rbox(w, h, d, 0.28), c);
+      s.position.set(x, y, 0);
+      s.rotation.y = (k - 1.5) * 0.12;
+      g.add(s);
+    });
+    const glass = mat('#e7eef0', { transparent: true, opacity: 0.72, roughness: 0.15, metalness: 0.05 });
+    const card = mesh(rbox(3.1, 2.15, 0.14, 0.1), glass);
+    card.position.set(0, 5.7, 1.2);
+    g.add(card);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.7), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(540, 340, (ctx, w, h) => {
+      ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#1c3d32'; ctx.font = '600 72px "Instrument Serif"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('Cairn', w / 2, h / 2 - 16);
+      ctx.fillStyle = '#3f6f5c'; ctx.font = '500 28px "Geist Mono"'; ctx.fillText('local memory', w / 2, h / 2 + 52);
+    }) }));
+    face.position.z = 0.09; card.add(face);
+    let tilt = 0;
+    animators.push((t, dt) => {
+      tilt += (0 - tilt) * Math.min(1, dt * 2);
+      card.rotation.y = Math.sin(t * 0.7) * 0.12 + tilt;
+      card.position.y = 5.7 + Math.sin(t * 1.3) * 0.12;
+    });
+    place(11, g, 8.6, -1);
+    landmarks[11].poke = () => { tilt = 0.5; window.open('https://cairnforcode.site/', '_blank', 'noopener'); };
+  }
+
+  // 12 Contact: a mailbox with its flag up
   {
     const g = new THREE.Group();
     g.add(pedestal(7, 5, '#ffe9e1'));
@@ -749,8 +780,8 @@ function buildWorld(data) {
     const flag = mesh(new THREE.BoxGeometry(0.1, 0.7, 1.1), '#ffc83d'); flag.position.set(1.4, 7.9, 1.1); g.add(flag);
     const letter = mesh(rbox(1.6, 0.06, 1.1, 0.03), '#ffffff'); letter.position.set(0, 7.5, 2.6); g.add(letter);
     animators.push((t) => { letter.position.y = 7.4 + Math.sin(t * 2) * 0.5; letter.rotation.z = Math.sin(t * 1.3) * 0.3; flag.rotation.x = Math.sin(t * 3) * 0.12; });
-    place(11, g, 9.4, 1);
-    landmarks[11].poke = () => { location.href = 'mailto:amantripathi3273@gmail.com'; };
+    place(12, g, 9.4, 1);
+    landmarks[12].poke = () => { location.href = 'mailto:amantripathi3273@gmail.com'; };
   }
 
   // a landmark without a demo gives a little hop when clicked
