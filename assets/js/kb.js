@@ -152,8 +152,8 @@ export const KB = [
   {
     id: 'cairn',
     keys: 'cairn memory project memory mac app macos decisions recall review cards agents claude codex cursor github diary local',
-    q: ['What is Cairn?', 'Has he built a Mac app?', 'What is cairn for code?'],
-    a: "**Cairn** ([cairnforcode.site](https://cairnforcode.site/)) is a Mac app Aman built so a project keeps a local memory of what was decided, and why. Coding agents can recall that memory. A card is only used after he accepts it in Review.",
+    q: ['What is Cairn for Code?', 'Has he built a Mac app?', 'What is cairn for code?'],
+    a: "**Cairn for Code** ([cairnforcode.site](https://cairnforcode.site/)) is a Mac app Aman built so a project keeps a local memory of what was decided, and why. Coding agents can recall that memory. A card is only used after he accepts it in Review.",
     more: "Chats and git history stay on the Mac. Agents propose cards instead of writing memory directly. An optional GitHub connection shows pull requests and issues across the repositories he works in, including ones that are not Cairn projects.",
     stops: ['cairn'],
   },
@@ -190,7 +190,7 @@ export const KB = [
     listing: true,
     keys: 'project projects built build portfolio done made',
     q: ['What projects has he built?'],
-    a: "Here's what he has built:\n• **Cairn**: a Mac app that keeps a local memory of project decisions for coding agents\n• **The Faint Signal**: an interactive EEG and BCI lesson at faintsignal.in, with a Cleaning Challenge and Signal Detective\n• **GlucoTrace**: turns a day of glucose-monitor data into a fingerprint to find similar days (on PyPI)\n• **Mobile EEG signal quality**: which brain sensors to trust while someone walks or jogs\n• **Wrist PPG cleaning**: removes running motion from smartwatch heart signals\n• **Chat-to-Pay**: an LLM app that turns WhatsApp chats into priced orders\n• **Drug-interaction GNN**: predicts which drugs interact\n• **River-flow forecasting**: VMD plus 8 models, best NSE 0.985\nPlus a brief-movement detector shipped at **Temple** and a peer-reviewed **IEEE paper**. Ask about any of them for details.",
+    a: "Here's what he has built:\n• **Cairn for Code**: a Mac app that keeps a local memory of project decisions for coding agents\n• **The Faint Signal**: an interactive EEG and BCI lesson at faintsignal.in, with a Cleaning Challenge and Signal Detective\n• **GlucoTrace**: turns a day of glucose-monitor data into a fingerprint to find similar days (on PyPI)\n• **Mobile EEG signal quality**: which brain sensors to trust while someone walks or jogs\n• **Wrist PPG cleaning**: removes running motion from smartwatch heart signals\n• **Chat-to-Pay**: an LLM app that turns WhatsApp chats into priced orders\n• **Drug-interaction GNN**: predicts which drugs interact\n• **River-flow forecasting**: VMD plus 8 models, best NSE 0.985\nPlus a brief-movement detector shipped at **Temple** and a peer-reviewed **IEEE paper**. Ask about any of them for details.",
     stops: ['cairn', 'faint'],
   },
   {

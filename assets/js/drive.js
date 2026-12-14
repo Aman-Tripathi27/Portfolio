@@ -755,8 +755,9 @@ function buildWorld(data) {
     const face = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.7), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(540, 340, (ctx, w, h) => {
       ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#1c3d32'; ctx.font = '600 72px "Instrument Serif"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('Cairn', w / 2, h / 2 - 16);
-      ctx.fillStyle = '#3f6f5c'; ctx.font = '500 28px "Geist Mono"'; ctx.fillText('local memory', w / 2, h / 2 + 52);
+      ctx.fillText('Cairn', w / 2, h / 2 - 28);
+      ctx.font = '600 36px "Instrument Serif"'; ctx.fillText('for Code', w / 2, h / 2 + 28);
+      ctx.fillStyle = '#3f6f5c'; ctx.font = '500 24px "Geist Mono"'; ctx.fillText('local memory', w / 2, h / 2 + 78);
     }) }));
     face.position.z = 0.09; card.add(face);
     let tilt = 0;
